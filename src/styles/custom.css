@@ -2363,3 +2363,49 @@ header.header .social-icons a {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+/* ---------- One look for every box on the landing page ----------
+   Same corner radius and inner padding for all cards and panels; on phones
+   buttons take the full width of their box, so no row looks ragged. */
+.vd-landing {
+  --vd-box-radius: 16px;
+  --vd-box-pad: 1.35rem;
+}
+
+.vd-landing :is(.vd-card, .vd-radar-card, .vd-media-frame, .vd-device-mock, .vd-export-strip,
+  .vd-trust-tile, .vd-install-box, .vd-star-strip, .vd-link-card, .vd-rm-kpi, .vd-rm-tile,
+  .vd-rm-panel, .vd-faq-item, .vd-mask-demo, .vd-code) {
+  border-radius: var(--vd-box-radius);
+}
+
+.vd-landing :is(.vd-card, .vd-radar-card, .vd-device-mock, .vd-export-strip, .vd-trust-tile,
+  .vd-install-box, .vd-star-strip, .vd-link-card, .vd-rm-kpi, .vd-rm-tile, .vd-rm-panel,
+  .vd-faq-item) {
+  padding: var(--vd-box-pad);
+}
+
+@media (max-width: 600px) {
+  .vd-landing {
+    --vd-box-pad: 1.1rem;
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  .vd-landing .vd-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .vd-landing :is(.vd-actions, .vd-export-strip, .vd-card, .vd-star-strip, .vd-install-col,
+    .vd-split) .vd-btn,
+  .vd-landing .vd-star-btns {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .vd-landing .vd-star-btns {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.6rem;
+  }
+}
