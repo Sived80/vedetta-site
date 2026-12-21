@@ -892,7 +892,8 @@ header.header .social-icons a {
   border-radius: 18px;
   padding: 1.7rem;
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  /* minmax(0, …): a long line inside a column must not widen the page on phones. */
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 1.75rem;
   align-items: stretch;
   backdrop-filter: blur(12px);
@@ -903,6 +904,12 @@ header.header .social-icons a {
   flex-direction: column;
   gap: 0.65rem;
   height: 100%;
+  min-width: 0;
+}
+
+.vd-install-col img {
+  max-width: 100%;
+  height: auto;
 }
 
 .vd-install-col h3 {
@@ -1646,6 +1653,8 @@ header.header .social-icons a {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+  min-width: 0;
+  flex: 1 1 auto;
 }
 
 .vd-code-wrap {
@@ -1653,7 +1662,8 @@ header.header .social-icons a {
 }
 
 .vd-code-wrap .vd-code {
-  padding-right: 4.9rem;
+  /* The copy button sits in an empty band above the code, so scrolled lines never pass under it. */
+  padding-top: 2.75rem;
   margin: 0;
 }
 
@@ -2318,9 +2328,12 @@ header.header .social-icons a {
 
 /* Responsive */
 @media (max-width: 920px) {
+  .vd-install-box {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
   .vd-hero,
   .vd-split,
-  .vd-install-box,
   .vd-export-strip,
   .vd-rm-charts,
   .vd-rm-grid {
