@@ -1,0 +1,474 @@
+---
+import { getLandingCopy, type SiteLang } from '../data/landing-copy';
+import { getHomeExtras } from '../data/home-extras';
+import RoadmapBoard from './RoadmapBoard.astro';
+
+interface Props {
+  lang?: SiteLang;
+}
+
+const { lang = 'en' } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const p = lang === 'en' ? base : `${base}/${lang}`;
+const img = `${base}/images`;
+const demoUrl = `${base}/demo/`;
+const copy = getLandingCopy(lang, p);
+const ex = getHomeExtras(lang, p);
+const dockerCmd = `curl -fsSLO https://raw.githubusercontent.com/Sived80/vedetta/main/docker-compose.yml \\\n  && touch ha_token.txt && chmod 600 ha_token.txt\nsudo docker compose up -d   # after the 3 EDIT lines\nsudo docker logs vedetta    # one-time setup code`;
+
+const hudText = {
+  en: { live: 'LIVE RADAR', local: 'LOCAL ONLY · 0 CLOUD', m1: 'Demo devices', m2: 'Max VLANs', m3: 'Languages', cert: 'Certainty 86% · (i)', clues: 'Clues: mDNS + HTTPS title + OUI' },
+  it: { live: 'RADAR LIVE', local: 'SOLO LOCALE · 0 CLOUD', m1: 'Dispositivi demo', m2: 'Max VLAN', m3: 'Lingue', cert: 'Certezza 86% · (i)', clues: 'Indizi: mDNS + titolo HTTPS + OUI' },
+  de: { live: 'LIVE-RADAR', local: 'NUR LOKAL · 0 CLOUD', m1: 'Demo-Geräte', m2: 'Max. VLANs', m3: 'Sprachen', cert: 'Sicherheit 86 % · (i)', clues: 'Hinweise: mDNS + HTTPS-Titel + OUI' },
+  cs: { live: 'ŽIVÝ RADAR', local: 'JEN LOKÁLNĚ · 0 CLOUD', m1: 'Demo zařízení', m2: 'Max VLAN', m3: 'Jazyků', cert: 'Jistota 86 % · (i)', clues: 'Indicie: mDNS + HTTPS název + OUI' },
+  fr: { live: 'RADAR LIVE', local: '100 % LOCAL · 0 CLOUD', m1: 'Appareils démo', m2: 'VLAN max', m3: 'Langues', cert: 'Certitude 86 % · (i)', clues: 'Indices : mDNS + titre HTTPS + OUI' },
+  ru: { live: 'РАДАР LIVE', local: 'ЛОКАЛЬНО · 0 ОБЛАКА', m1: 'Демо-устройств', m2: 'Макс. VLAN', m3: 'Языков', cert: 'Уверенность 86% · (i)', clues: 'Признаки: mDNS + HTTPS + OUI' },
+}[lang];
+
+const rmHeader = {
+  en: { title: 'Roadmap — done & next', lead: 'Shipped milestones from 0.1 to 1.3.0 · Plancia, plus the 34 planned items by theme, priority, and complexity.' },
+  it: { title: 'Roadmap — già fatto e da fare', lead: 'Tappe rilasciate dalla 0.1 alla 1.3.0 · Plancia, più le 34 voci previste per tema, priorità e complessità.' },
+  de: { title: 'Roadmap — erledigt & geplant', lead: 'Erreichte Versionen von 0.1 bis 1.3.0 · Plancia sowie 34 geplante Punkte nach Thema, Priorität und Aufwand.' },
+  cs: { title: 'Roadmapa — hotovo a plánováno', lead: 'Vydané verze od 0.1 po 1.3.0 · Plancia a 34 plánovaných položek podle tématu, priority a složitosti.' },
+  fr: { title: 'Roadmap — réalisé et prévu', lead: 'Étapes livrées de 0.1 à 1.3.0 · Plancia et les 34 éléments prévus par thème, priorité et complexité.' },
+  ru: { title: 'Дорожная карта — готово и в планах', lead: 'Релизы от 0.1 до 1.3.0 · Plancia и 34 запланированных пункта по темам, приоритету и сложности.' },
+}[lang];
+
+const privIcons = [
+  ['icon-no-cloud-clean.svg', copy.privTitle[0]],
+  ['icon-no-accounts-clean.svg', copy.privTitle[1]],
+  ['icon-no-telemetry-clean.svg', copy.privTitle[2]],
+  ['icon-read-only-clean.svg', copy.privTitle[3]],
+  ['icon-masked-exports-clean.svg', copy.privTitle[4]],
+  ['icon-never-logs-in-clean.svg', copy.privTitle[5]],
+];
+---
+
+<div class="vd-landing">
+  <!-- Hero -->
+  <section class="vd-hero">
+    <div>
+      <div class="vd-eyebrow">
+        <span class="vd-dot-green"></span>
+        {copy.eyebrow}
+      </div>
+      <h1>
+        {copy.titleA}<br />
+        {copy.titleB}<span>{copy.titleAccent}</span>
+      </h1>
+      <p class="vd-lead">{copy.lead}</p>
+      <div class="vd-actions">
+        <a class="vd-btn vd-btn-primary" href="#install">{copy.ctaInstall}</a>
+        <a class="vd-btn vd-btn-demo" href={demoUrl}>{copy.ctaDemo}</a>
+        <a class="vd-btn vd-btn-ghost" href={`${p}/start/installation/`}>{copy.ctaGuides}</a>
+      </div>
+      <div class="vd-badges">
+        <a class="vd-badge" href={`${p}/reference/testing/`}>{copy.bTests}</a>
+        <a class="vd-badge" href="https://github.com/Sived80/vedetta/releases">{copy.bSigned}</a>
+        <a class="vd-badge" href={`${p}/reference/license/`}>{copy.bLicense}</a>
+        <a class="vd-badge" href={`${p}/reference/development/#add-a-language`}>{copy.bLangs}</a>
+      </div>
+    </div>
+
+    <div class="vd-radar-card" aria-label="Vedetta radar illustration">
+      <div class="vd-radar-hud-top">
+        <span><i class="vd-dot-green"></i>{hudText.live}</span>
+        <span>{hudText.local}</span>
+      </div>
+      <div class="vd-radar-wrap">
+        <svg class="vd-radar-svg" viewBox="0 0 360 360" role="img" aria-label="Vedetta multi-network radar">
+          <defs>
+            <radialGradient id="vdGlow1" cx="30%" cy="32%" r="48%">
+              <stop offset="0%" stop-color="#9b8cff" stop-opacity="0.42" />
+              <stop offset="100%" stop-color="#9b8cff" stop-opacity="0" />
+            </radialGradient>
+            <radialGradient id="vdGlow2" cx="72%" cy="38%" r="44%">
+              <stop offset="0%" stop-color="#2dd4bf" stop-opacity="0.34" />
+              <stop offset="100%" stop-color="#2dd4bf" stop-opacity="0" />
+            </radialGradient>
+            <radialGradient id="vdGlow3" cx="56%" cy="74%" r="42%">
+              <stop offset="0%" stop-color="#ff9800" stop-opacity="0.28" />
+              <stop offset="100%" stop-color="#ff9800" stop-opacity="0" />
+            </radialGradient>
+            <linearGradient id="vdSweep" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#7effc5" stop-opacity="0" />
+              <stop offset="100%" stop-color="#7effc5" stop-opacity="0.38" />
+            </linearGradient>
+          </defs>
+          <circle cx="180" cy="180" r="168" fill="#0d2234" />
+          <circle cx="180" cy="180" r="168" fill="url(#vdGlow1)" />
+          <circle cx="180" cy="180" r="168" fill="url(#vdGlow2)" />
+          <circle cx="180" cy="180" r="168" fill="url(#vdGlow3)" />
+          <g fill="none" stroke="#40d89f" stroke-opacity="0.42" stroke-width="1.4">
+            <circle cx="180" cy="180" r="162" />
+            <circle cx="180" cy="180" r="118" stroke-dasharray="4 6" />
+            <circle cx="180" cy="180" r="74" />
+            <circle cx="180" cy="180" r="32" stroke-opacity="0.28" />
+          </g>
+          <g stroke="#40d89f" stroke-opacity="0.18" stroke-width="1">
+            <line x1="180" y1="18" x2="180" y2="342" />
+            <line x1="18" y1="180" x2="342" y2="180" />
+            <line x1="65" y1="65" x2="295" y2="295" />
+            <line x1="295" y1="65" x2="65" y2="295" />
+          </g>
+          <g class="vd-radar-sweep">
+            <path d="M180 180 L180 18 A162 162 0 0 1 302 74 Z" fill="url(#vdSweep)" />
+            <line x1="180" y1="180" x2="302" y2="74" stroke="#7effc5" stroke-width="2.8" stroke-linecap="round" />
+          </g>
+          <!-- Center router -->
+          <circle cx="180" cy="180" r="9" fill="#9b8cff" fill-opacity="0.28" />
+          <circle cx="180" cy="180" r="5.5" fill="#9b8cff" />
+          <!-- Blips with pulse -->
+          <circle class="vd-blip-pulse" cx="242" cy="108" r="6" fill="none" stroke="#ffc850" stroke-width="1.6" />
+          <circle class="vd-blip-pulse vd-blip-delay" cx="114" cy="112" r="6" fill="none" stroke="#7effc5" stroke-width="1.6" />
+          <circle cx="114" cy="112" r="5.5" fill="#f8fafc" />
+          <circle cx="88" cy="190" r="4.5" fill="#f8fafc" />
+          <circle cx="242" cy="108" r="5.5" fill="#ffc850" />
+          <circle cx="282" cy="162" r="5" fill="#2dd4bf" />
+          <circle cx="258" cy="216" r="5" fill="#f8fafc" />
+          <circle cx="204" cy="278" r="5.5" fill="#ffc850" />
+          <circle cx="136" cy="252" r="4.5" fill="#9b8cff" />
+          <!-- Micro device labels -->
+          <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" fill="#e2e8f0" opacity="0.9">
+            <text x="56" y="96">NAS · 1 ms</text>
+            <text x="220" y="88">Plug · IoT</text>
+            <text x="244" y="144">Cam · VLAN 20</text>
+            <text x="160" y="302">Guest · MAC</text>
+          </g>
+        </svg>
+      </div>
+      <div class="vd-radar-caption">
+        <span class="vd-leg"><i style="background:#9b8cff; color:#9b8cff"></i>HOME</span>
+        <span class="vd-leg"><i style="background:#2dd4bf; color:#2dd4bf"></i>IOT · VLAN 20</span>
+        <span class="vd-leg"><i style="background:#ffc850; color:#ffc850"></i>GUESTS · VLAN 30</span>
+      </div>
+      <div class="vd-radar-metrics">
+        <div><strong>46</strong><small>{hudText.m1}</small></div>
+        <div><strong>16</strong><small>{hudText.m2}</small></div>
+        <div><strong>6</strong><small>{hudText.m3}</small></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Privacy bar -->
+  <section class="vd-privacy-bar vd-reveal" aria-label="Privacy guarantees">
+    {privIcons.map(([file, label]) => (
+      <a class="vd-priv-item" href={`${p}/reference/privacy/`}>
+        <img src={`${img}/${file}`} alt={label} width="78" height="50" loading="lazy" />
+        <span>{label}</span>
+      </a>
+    ))}
+  </section>
+
+  <!-- New in 1.3 -->
+  <section class="vd-section vd-reveal">
+    <div class="vd-section-head">
+      <span class="vd-tag-pill">{copy.newTag}</span>
+      <h2>{copy.newTitle}</h2>
+      <p>{copy.newLead}</p>
+    </div>
+    <div class="vd-split">
+      <div class="vd-card">
+        <h3>{copy.cardsTitle}</h3>
+        <p>{copy.cardsDesc}</p>
+        <div class="vd-media-frame">
+          <img class="vd-only-dark" src={`${img}/flows-dark.webp`} alt="Vedetta Flows radar (dark)" loading="lazy" />
+          <img class="vd-only-light" src={`${img}/flows-light.webp`} alt="Vedetta Flows radar (light)" loading="lazy" />
+        </div>
+        <a class="vd-more" href={`${p}/home-assistant/dashboard-cards/`}>{copy.cardsLink}</a>
+      </div>
+      <div class="vd-card">
+        <h3>{copy.flowsTitle}</h3>
+        <p>{copy.flowsDesc}</p>
+        <div class="vd-media-frame">
+          <img src={`${img}/how-it-works.svg`} alt="How Vedetta weighs weak clues together" loading="lazy" />
+        </div>
+        <a class="vd-more" href={`${p}/start/how-it-works/`}>{copy.flowsLink}</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Live preview -->
+  <section class="vd-section vd-reveal">
+    <div class="vd-section-head">
+      <h2>{copy.seeTitle}</h2>
+      <p>{copy.seeLead}</p>
+    </div>
+    <div class="vd-media-frame">
+      <img src={`${img}/hero.png`} alt="Vedetta dashboard on desktop and mobile" loading="lazy" />
+    </div>
+    <p class="vd-caption">
+      <a href={demoUrl}>{copy.seeCap}</a>
+    </p>
+  </section>
+
+  <!-- Differentiators -->
+  <section class="vd-section vd-reveal">
+    <div class="vd-section-head">
+      <h2>{copy.diffTitle}</h2>
+      <p>{copy.diffLead}</p>
+    </div>
+    <div class="vd-device-mock" style="margin-bottom:1.15rem;" aria-label="Example Vedetta device card (invented data)">
+      <div class="vd-dm-head">
+        <div class="vd-dm-name"><span class="vd-dm-dot"></span>Main NAS · 192.168.1.21</div>
+        <span class="vd-dm-certainty">{hudText.cert}</span>
+      </div>
+      <div class="vd-dm-meta">AA:BB:CC:00:00:21 · Online · 1.2 ms · {hudText.clues}</div>
+      <div class="vd-dm-bar"><i></i></div>
+      <div class="vd-dm-strip" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span class="off"></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+      </div>
+    </div>
+    <div class="vd-grid-2">
+      {copy.diffs.map(([title, desc, href, linkLabel]) => (
+        <div class="vd-card">
+          <h3>{title}</h3>
+          <p>{desc}</p>
+          <a class="vd-more" href={href}>{linkLabel} →</a>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- Export highlight -->
+  <section class="vd-section vd-reveal">
+    <div class="vd-export-strip">
+      <div>
+        <span class="vd-tag-pill">{copy.exportTag}</span>
+        <h3 style="margin-top:0.55rem;">{copy.exportTitle}</h3>
+        <p>{copy.exportDesc}</p>
+        <div class="vd-export-actions">
+          <a class="vd-btn vd-btn-primary" href={`${p}/guides/export/`}>{copy.exportBtn}</a>
+          <span style="font-size:0.78rem; font-family:var(--sl-font-mono); opacity:0.82;">{copy.exportMeta}</span>
+        </div>
+      </div>
+      <div class="vd-mask-demo" aria-label="Example masked export preview">
+        <div><span class="k">ip:</span> 192.168.1.42 → <span class="m">10.0.0.x</span></div>
+        <div><span class="k">mac (private):</span> DA:A1:19:xx → <span class="m">[masked]</span></div>
+        <div><span class="k">name:</span> Kitchen Tablet → <span class="m">Tablet-1</span></div>
+        <div><span class="k">email:</span> user@example.com → <span class="m">email-1@masked.invalid</span></div>
+        <div><span class="k">ssh:</span> SHA256:abc... → <span class="m">ssh-key-1</span></div>
+        <div><span class="k">token:</span> eyJhb... → <span class="m">***</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tested -->
+  <section class="vd-section vd-reveal">
+    <div class="vd-section-head">
+      <h2>{copy.testTitle}</h2>
+      <p>{copy.testLead}</p>
+    </div>
+    <div class="vd-media-frame" style="padding:0.5rem;">
+      <img class="vd-only-dark" src={`${img}/testing-numbers-dark.svg`} alt="Testing numbers" loading="lazy" />
+      <img class="vd-only-light" src={`${img}/testing-numbers-light.svg`} alt="Testing numbers" loading="lazy" />
+    </div>
+    <div class="vd-trust-strip" aria-label="Security and quality verification">
+      {ex.trustItems.map((item) => (
+        <a class="vd-trust-tile" href={item.href}>
+          <strong>{item.label}</strong>
+          <span>{item.sub} ↗</span>
+        </a>
+      ))}
+    </div>
+    <p class="vd-caption"><a href={`${p}/reference/testing/`}>{copy.testLink}</a></p>
+  </section>
+
+  <!-- Collaborators (Languages & Code Maintenance) -->
+  <section class="vd-section vd-reveal" id="contribute">
+    <div class="vd-section-head">
+      <span class="vd-tag-pill">{ex.contribTag}</span>
+      <h2>{ex.contribTitle}</h2>
+      <p>{ex.contribLead}</p>
+    </div>
+    <div class="vd-split">
+      <div class="vd-card">
+        <h3>{ex.langTitle}</h3>
+        <p>{ex.langDesc}</p>
+        <div class="vd-rm-chip-row">
+          {ex.langChips.map((c) => <span class="vd-rm-chip">{c}</span>)}
+        </div>
+        <p class="vd-contrib-note">{ex.langNote}</p>
+        <div class="vd-contrib-links">
+          <a class="vd-more" href={`${p}/reference/development/#add-a-language`}>{ex.langCta1}</a>
+          <a class="vd-btn vd-btn-ghost vd-btn-sm" href="https://github.com/Sived80/vedetta/pulls">{ex.langCta2}</a>
+        </div>
+      </div>
+      <div class="vd-card">
+        <h3>{ex.codeTitle}</h3>
+        <p>{ex.codeDesc}</p>
+        <div class="vd-rm-chip-row">
+          {ex.codeChips.map((c) => <span class="vd-rm-chip">{c}</span>)}
+        </div>
+        <p class="vd-contrib-note">{ex.codeNote}</p>
+        <div class="vd-contrib-links">
+          <a class="vd-more" href={`${p}/reference/development/`}>{ex.codeCta1}</a>
+          <a class="vd-btn vd-btn-ghost vd-btn-sm" href="https://github.com/Sived80/vedetta/issues">{ex.codeCta2}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Install -->
+  <section class="vd-section vd-reveal" id="install">
+    <div class="vd-section-head">
+      <h2>{copy.installTitle}</h2>
+      <p>{copy.installLead}</p>
+    </div>
+    <div class="vd-install-box">
+      <div class="vd-install-col">
+        <h3>{copy.haAppTitle}</h3>
+        <ol>
+          {copy.haSteps.map((s) => <li>{s}</li>)}
+        </ol>
+        <div class="vd-copy-row">
+          <span class="vd-copy-label">{ex.repoUrlLabel}</span>
+          <div class="vd-copy-bar">
+            <code>https://github.com/Sived80/vedetta</code>
+            <button
+              type="button"
+              class="vd-copy-btn"
+              data-copy="https://github.com/Sived80/vedetta"
+              data-label={ex.copyBtn}
+              data-copied={ex.copiedBtn}
+            >{ex.copyBtn}</button>
+          </div>
+        </div>
+        <div>
+          <a href="https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2FSived80%2Fvedetta">
+            <img src={`${img}/button-add.svg`} alt="Add to my Home Assistant" height="42" style="border-radius:0;" />
+          </a>
+        </div>
+        <a class="vd-more" href={`${p}/start/installation/`}>{copy.haLink}</a>
+      </div>
+      <div class="vd-install-col">
+        <h3>{copy.dockerTitle}</h3>
+        <div class="vd-code-wrap">
+          <button
+            type="button"
+            class="vd-copy-btn vd-copy-abs"
+            data-copy={dockerCmd}
+            data-label={ex.copyBtn}
+            data-copied={ex.copiedBtn}
+          >{ex.copyBtn}</button>
+          <pre class="vd-code"><code>{dockerCmd}</code></pre>
+        </div>
+        <a class="vd-more" href={`${p}/docker/`}>{copy.dockerLink}</a>
+      </div>
+    </div>
+    <div class="vd-star-strip">
+      <span>{ex.starText}</span>
+      <div class="vd-star-btns">
+        <a class="vd-btn vd-btn-ghost vd-btn-sm" href="https://github.com/Sived80/vedetta">{ex.starBtn}</a>
+        <a class="vd-btn vd-btn-ghost vd-btn-sm" href="https://github.com/Sived80/vedetta/releases">{ex.watchBtn}</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Documentation hub -->
+  <section class="vd-section vd-reveal">
+    <div class="vd-section-head">
+      <h2>{copy.guidesTitle}</h2>
+      <p>{copy.guidesLead}</p>
+      {copy.fallbackNote && (
+        <p style="font-size:0.84rem; margin-top:0.35rem; opacity:0.82;">{copy.fallbackNote}</p>
+      )}
+    </div>
+    <div class="vd-grid-3">
+      {copy.guides.map(([title, desc, href]) => (
+        <a class="vd-link-card" href={href}>
+          <strong>{title}</strong>
+          <span>{desc}</span>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <!-- Roadmap snapshot -->
+  <section class="vd-section vd-reveal" id="roadmap">
+    <div class="vd-section-head">
+      <h2>{rmHeader.title}</h2>
+      <p>{rmHeader.lead}</p>
+    </div>
+    <RoadmapBoard lang={lang} compact={true} />
+  </section>
+
+  <!-- FAQ -->
+  <section class="vd-section vd-reveal" id="faq">
+    <div class="vd-section-head">
+      <span class="vd-tag-pill">{ex.faqTag}</span>
+      <h2>{ex.faqTitle}</h2>
+      <p>{ex.faqLead}</p>
+    </div>
+    <div class="vd-faq-list">
+      {ex.faqs.map(([q, a]) => (
+        <details class="vd-faq-item">
+          <summary>{q}</summary>
+          <p>{a}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+
+  <!-- Quiet note (Report & Donate live in the top header) -->
+  <section class="vd-section" style="text-align:center; margin-top:2rem;">
+    <p style="color:var(--vd-muted); font-size:0.9rem;">{copy.openSourceNote}</p>
+  </section>
+</div>
+
+<script is:inline>
+  (function () {
+    const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const reveals = document.querySelectorAll('.vd-reveal, .vd-rm');
+    if (reduced || !('IntersectionObserver' in window)) {
+      reveals.forEach(function (el) { el.classList.add('is-visible'); });
+    } else {
+      const io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+      reveals.forEach(function (el) { io.observe(el); });
+    }
+    // Lightweight pointer spotlight inside glass cards
+    document.addEventListener('pointermove', function (e) {
+      const card = e.target && e.target.closest ? e.target.closest('.vd-card, .vd-link-card, .vd-rm-item, .vd-trust-tile') : null;
+      if (!card) return;
+      const r = card.getBoundingClientRect();
+      card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+      card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    }, { passive: true });
+    // One-click copy buttons
+    document.addEventListener('click', function (e) {
+      const btn = e.target && e.target.closest ? e.target.closest('.vd-copy-btn') : null;
+      if (!btn) return;
+      const text = btn.getAttribute('data-copy') || '';
+      const orig = btn.getAttribute('data-label') || 'Copy';
+      const done = btn.getAttribute('data-copied') || 'Copied!';
+      const finish = function () {
+        btn.textContent = done;
+        btn.classList.add('is-copied');
+        setTimeout(function () {
+          btn.textContent = orig;
+          btn.classList.remove('is-copied');
+        }, 1600);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(finish).catch(finish);
+      } else {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch (_) {}
+        ta.remove();
+        finish();
+      }
+    });
+  })();
+</script>

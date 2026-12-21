@@ -1,0 +1,207 @@
+---
+import config from 'virtual:starlight/user-config';
+import LanguageSelect from 'virtual:starlight/components/LanguageSelect';
+import Search from 'virtual:starlight/components/Search';
+import SiteTitle from 'virtual:starlight/components/SiteTitle';
+import SocialIcons from 'virtual:starlight/components/SocialIcons';
+import ThemeSelect from 'virtual:starlight/components/ThemeSelect';
+
+const shouldRenderSearch =
+  config.pagefind || config.components.Search !== '@astrojs/starlight/components/Search.astro';
+
+const pathname = Astro.url.pathname;
+const langs = ['it', 'de', 'cs', 'fr', 'ru'] as const;
+const matched = langs.find((l) => pathname.includes(`/${l}/`) || pathname.endsWith(`/${l}`));
+const lang = matched || 'en';
+
+const labels = {
+  en: { report: 'Report', reportTip: 'Report a device or issue on GitHub', donate: 'Donate', donateTip: 'Support Vedetta on Ko-fi' },
+  it: { report: 'Segnala', reportTip: 'Segnala un dispositivo o un problema su GitHub', donate: 'Dona', donateTip: 'Sostieni Vedetta su Ko-fi' },
+  de: { report: 'Melden', reportTip: 'Gerät oder Problem auf GitHub melden', donate: 'Spenden', donateTip: 'Vedetta auf Ko-fi unterstützen' },
+  cs: { report: 'Nahlásit', reportTip: 'Nahlásit zařízení nebo problém na GitHubu', donate: 'Podpořit', donateTip: 'Podpořit Vedettu na Ko-fi' },
+  fr: { report: 'Signaler', reportTip: 'Signaler un appareil ou un bug sur GitHub', donate: 'Faire un don', donateTip: 'Soutenir Vedetta sur Ko-fi' },
+  ru: { report: 'Сообщить', reportTip: 'Сообщить об устройстве на GitHub', donate: 'Поддержать', donateTip: 'Поддержать Vedetta на Ko-fi' },
+}[lang];
+---
+
+<div class="header">
+  <div class="title-wrapper sl-flex"><SiteTitle /></div>
+  <div class="sl-flex print:hidden vd-search-slot">
+    {shouldRenderSearch && <Search />}
+    <div class="vd-header-actions vd-header-actions-mobile">
+      <a
+        class="vd-hdr-btn vd-hdr-report"
+        href="https://github.com/Sived80/vedetta/issues/new/choose"
+        title={labels.reportTip}
+        aria-label={labels.reportTip}
+      >
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z" />
+          <line x1="4" y1="22" x2="4" y2="15" />
+        </svg>
+      </a>
+      <a
+        class="vd-hdr-btn vd-hdr-donate"
+        href="https://ko-fi.com/vedetta"
+        title={labels.donateTip}
+        aria-label={labels.donateTip}
+      >
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21.2l7.8-7.7 1-1.1a5.5 5.5 0 0 0 0-7.8z" />
+        </svg>
+      </a>
+    </div>
+  </div>
+  <div class="sl-hidden md:sl-flex print:hidden right-group">
+    <div class="vd-header-actions">
+      <a
+        class="vd-hdr-btn vd-hdr-report"
+        href="https://github.com/Sived80/vedetta/issues/new/choose"
+        title={labels.reportTip}
+        aria-label={labels.reportTip}
+      >
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z" />
+          <line x1="4" y1="22" x2="4" y2="15" />
+        </svg>
+        <span class="vd-hdr-label">{labels.report}</span>
+      </a>
+      <a
+        class="vd-hdr-btn vd-hdr-donate"
+        href="https://ko-fi.com/vedetta"
+        title={labels.donateTip}
+        aria-label={labels.donateTip}
+      >
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21.2l7.8-7.7 1-1.1a5.5 5.5 0 0 0 0-7.8z" />
+        </svg>
+        <span class="vd-hdr-label">{labels.donate}</span>
+      </a>
+    </div>
+    <div class="sl-flex social-icons"><SocialIcons /></div>
+    <ThemeSelect />
+    <LanguageSelect />
+  </div>
+</div>
+
+<style>
+  @layer starlight.core {
+    .header {
+      display: flex;
+      gap: var(--sl-nav-gap);
+      justify-content: space-between;
+      align-items: center;
+      height: 100%;
+    }
+    .title-wrapper {
+      overflow: clip;
+      padding: 0.25rem;
+      margin: -0.25rem;
+      min-width: 0;
+    }
+    .vd-search-slot {
+      align-items: center;
+      gap: 0.45rem;
+    }
+    .right-group,
+    .social-icons {
+      gap: 0.8rem;
+      align-items: center;
+    }
+    .social-icons::after {
+      content: '';
+      height: 1.75rem;
+      border-inline-end: 1px solid var(--sl-color-gray-5);
+    }
+    .vd-header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+    .vd-header-actions-mobile {
+      display: flex;
+    }
+    .vd-hdr-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      height: 36px;
+      padding: 0 0.72rem;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      line-height: 1;
+      box-sizing: border-box;
+      text-decoration: none;
+      white-space: nowrap;
+      border: 1px solid transparent;
+      transition: border-color 140ms ease, background 140ms ease, transform 140ms ease, box-shadow 140ms ease;
+    }
+    .vd-hdr-btn:hover {
+      transform: translateY(-1px);
+      text-decoration: none;
+    }
+    .vd-hdr-report {
+      background: var(--vd-surface-2);
+      border-color: var(--vd-border);
+      color: var(--sl-color-gray-1);
+    }
+    .vd-hdr-report:hover {
+      border-color: var(--sl-color-accent);
+      color: var(--sl-color-white);
+    }
+    .vd-hdr-donate {
+      background: color-mix(in srgb, #ff9800 18%, transparent);
+      border-color: color-mix(in srgb, #ff9800 48%, transparent);
+      color: #ffca73;
+    }
+    :global(:root[data-theme='light']) .vd-hdr-donate {
+      background: rgba(255, 152, 0, 0.14);
+      border-color: rgba(230, 126, 0, 0.45);
+      color: #9a4f00;
+    }
+    .vd-hdr-donate:hover {
+      background: color-mix(in srgb, #ff9800 28%, transparent);
+    }
+    @media (max-width: 69rem) {
+      .vd-hdr-label {
+        display: none;
+      }
+      .vd-hdr-btn {
+        width: 36px;
+        padding: 0;
+      }
+    }
+    @media (min-width: 50rem) {
+      .vd-header-actions-mobile {
+        display: none;
+      }
+      :global(:root[data-has-sidebar]) {
+        --__sidebar-pad: calc(2 * var(--sl-nav-pad-x));
+      }
+      :global(:root:not([data-has-toc])) {
+        --__toc-width: 0rem;
+      }
+      .header {
+        --__sidebar-width: max(0rem, var(--sl-content-inline-start, 0rem) - var(--sl-nav-pad-x));
+        --__main-column-fr: calc(
+          (
+              100% + var(--__sidebar-pad, 0rem) - var(--__toc-width, var(--sl-sidebar-width)) -
+                (2 * var(--__toc-width, var(--sl-nav-pad-x))) - var(--sl-content-inline-start, 0rem) -
+                var(--sl-content-width)
+            ) / 2
+        );
+        display: grid;
+        grid-template-columns:
+          minmax(
+            calc(var(--__sidebar-width) + max(0rem, var(--__main-column-fr) - var(--sl-nav-gap))),
+            auto
+          )
+          1fr
+          auto;
+        align-content: center;
+      }
+    }
+  }
+</style>

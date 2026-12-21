@@ -1,0 +1,85 @@
+---
+import Default from '@astrojs/starlight/components/Footer.astro';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const pathname = Astro.url.pathname;
+
+const langs = ['it', 'de', 'cs', 'fr', 'ru'] as const;
+const matched = langs.find((l) => pathname.includes(`/${l}/`) || pathname.endsWith(`/${l}`));
+const lang = matched || 'en';
+const prefix = lang === 'en' ? base : `${base}/${lang}`;
+
+const f = {
+  en: {
+    licLabel: 'License',
+    mit: 'Versions up to 1.0.3 & cs/fr translations: MIT.',
+    priv: 'Privacy',
+    exp: 'Encrypted export',
+    tp: 'Third-party notices',
+    fine: 'Modified versions must keep "Based on Vedetta by Sived80 — https://github.com/Sived80/vedetta", be marked as different, and may not use the name or logo "Vedetta". Brand names only describe devices; no affiliation. Static site built with Astro, Starlight, and Pagefind (MIT): no cloud, no cookies, no tracking.',
+  },
+  it: {
+    licLabel: 'Licenza',
+    mit: 'Versioni fino alla 1.0.3 e traduzioni cs/fr: MIT.',
+    priv: 'Privacy',
+    exp: 'Export cifrato',
+    tp: 'Note di terze parti',
+    fine: 'Le versioni modificate devono indicare "Based on Vedetta by Sived80 — https://github.com/Sived80/vedetta", distinguersi dall’originale e non possono usare il nome o il logo "Vedetta". I nomi di marca descrivono solo i dispositivi; nessuna affiliazione. Sito statico costruito con Astro, Starlight e Pagefind (MIT): zero cloud, zero cookie, zero tracker.',
+  },
+  de: {
+    licLabel: 'Lizenz',
+    mit: 'Versionen bis 1.0.3 & Übersetzungen cs/fr: MIT.',
+    priv: 'Datenschutz',
+    exp: 'Verschlüsselter Export',
+    tp: 'Drittanbieter-Hinweise',
+    fine: 'Geänderte Versionen müssen „Based on Vedetta by Sived80 — https://github.com/Sived80/vedetta“ beibehalten, gekennzeichnet sein und dürfen Namen oder Logo „Vedetta“ nicht verwenden. Markennamen beschreiben nur Geräte; keine Verbindung. Statische Website mit Astro, Starlight und Pagefind (MIT): keine Cloud, keine Cookies, kein Tracking.',
+  },
+  cs: {
+    licLabel: 'Licence',
+    mit: 'Verze do 1.0.3 a překlady cs/fr: MIT.',
+    priv: 'Soukromí',
+    exp: 'Šifrovaný export',
+    tp: 'Oznámení třetích stran',
+    fine: 'Upravené verze musí zachovat „Based on Vedetta by Sived80 — https://github.com/Sived80/vedetta“, být odlišeny a nesmí používat název ani logo „Vedetta“. Značky pouze popisují zařízení. Statický web postavený na Astro, Starlight a Pagefind (MIT): bez cloudu, bez cookies, bez sledování.',
+  },
+  fr: {
+    licLabel: 'Licence',
+    mit: 'Versions jusqu’à 1.0.3 et traductions cs/fr : MIT.',
+    priv: 'Confidentialité',
+    exp: 'Export chiffré',
+    tp: 'Mentions tierces',
+    fine: 'Les versions modifiées doivent conserver « Based on Vedetta by Sived80 — https://github.com/Sived80/vedetta », être identifiées comme différentes et ne peuvent pas utiliser le nom ni le logo « Vedetta ». Les marques décrivent uniquement les appareils. Site statique Astro, Starlight et Pagefind (MIT) : sans cloud, sans cookies, sans suivi.',
+  },
+  ru: {
+    licLabel: 'Лицензия',
+    mit: 'Версии до 1.0.3 и переводы cs/fr: MIT.',
+    priv: 'Приватность',
+    exp: 'Шифрованный экспорт',
+    tp: 'Сторонние уведомления',
+    fine: 'Изменённые версии должны сохранять «Based on Vedetta by Sived80 — https://github.com/Sived80/vedetta», быть помечены как отличные и не могут использовать имя или логотип «Vedetta». Названия брендов только описывают устройства. Статический сайт Astro, Starlight и Pagefind (MIT): без облака, cookie и трекеров.',
+  },
+}[lang];
+---
+
+<Default>
+  <slot />
+</Default>
+
+<div class="vd-footer">
+  <div class="vd-footer-row">
+    <div>
+      <strong>Vedetta</strong> · {f.licLabel}{' '}
+      <a href={`${prefix}/reference/license/`}>GPL-3.0-only + NOTICE</a>
+      {' · '}
+      {f.mit}
+    </div>
+    <div class="vd-footer-links">
+      <a href={`${prefix}/reference/privacy/`}>{f.priv}</a>
+      <a href={`${prefix}/guides/export/`}>{f.exp}</a>
+      <a href={`${prefix}/reference/license/`}>{f.tp}</a>
+      <a href="https://github.com/Sived80/vedetta">GitHub</a>
+      <a href="https://ko-fi.com/vedetta">Ko-fi</a>
+    </div>
+  </div>
+  <div style="font-size: 0.78rem; opacity: 0.85;">{f.fine}</div>
+</div>

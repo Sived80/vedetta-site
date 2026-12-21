@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024" role="img" aria-label="Vedetta">
+  <title>Vedetta</title>
+  <!-- the radar: a dark disc, three rings, the sweep line and two devices found -->
+  <circle cx="512" cy="512" r="480" fill="#12283a"/>
+  <g fill="none" stroke="#40d89f" stroke-width="14">
+    <circle cx="512" cy="512" r="459"/>
+    <circle cx="512" cy="512" r="295"/>
+    <circle cx="512" cy="512" r="144"/>
+  </g>
+  <line x1="516" y1="508" x2="845" y2="176" stroke="#7effc5" stroke-width="22" stroke-linecap="round"/>
+  <circle cx="681" cy="441" r="37" fill="#ffc850"/>
+  <circle cx="317" cy="653" r="37" fill="#ffc850"/>
+</svg>

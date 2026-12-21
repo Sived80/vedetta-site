@@ -1,0 +1,34 @@
+# Vedetta
+
+> Open-source Home Assistant app (and Docker container) that finds, names, and follows every device on your local network and VLANs — 100% local, no cloud, no accounts, no telemetry, and always explains why.
+
+## Key facts
+- Current release: **1.3.0 · Plancia** (December 2026)
+- License: **GPL-3.0-only** with additional terms in `NOTICE` (attribution required; modified versions must be marked as different and may not use the Vedetta name or logo). Versions up to 1.0.3 and Czech (`cs`) / French (`fr`) translations retain their MIT notices.
+- Languages (6): English (`en`), Italiano (`it`), Deutsch (`de`), Čeština (`cs`), Français (`fr`), Русский (`ru`).
+- Dashboard cards (from 1.3.0): Overview and Radar cards built in — no Marketplace (formerly HACS) required.
+- Networks & VLANs: Monitor up to 16 subnets/VLANs behind your router, optional read-only SNMP.
+- Security & trust: 400+ automated tests, virtual LAN scenarios, OpenSSF Scorecard, OpenSSF Best Practices (#18044), SLSA-signed multi-arch images (`amd64` / `aarch64`), CodeQL, and Dependabot.
+- Privacy: No cloud, no accounts, no telemetry, read-only Home Assistant access by default, never logs into devices or tries passwords. Diagnostic exports *For the developer* are masked before creation and sealed with public-key encryption (`84ba-bfcc-4706-163d`).
+
+## Documentation
+- [Home](https://sived80.github.io/vedetta/): Product overview, live demo link, and quick install.
+- [Installation (Home Assistant App)](https://sived80.github.io/vedetta/start/installation/): OS / Supervised installation and permissions.
+- [First 24–48 hours](https://sived80.github.io/vedetta/start/first-run/): Learning window expectations.
+- [Docker Compose](https://sived80.github.io/vedetta/docker/): Home Assistant Container deployment with login and cards.
+- [Dashboard cards (1.3)](https://sived80.github.io/vedetta/home-assistant/dashboard-cards/): Overview and Radar cards setup.
+- [Blueprints & automations](https://sived80.github.io/vedetta/home-assistant/blueprints/): One-click HA notification blueprints.
+- [Export & encrypted reports](https://sived80.github.io/vedetta/guides/export/): Masked/encrypted developer exports and CSV/JSON inventory.
+- [Device recognition](https://sived80.github.io/vedetta/guides/recognition/): Clue-family scoring and public weights.
+- [Networks & VLANs](https://sived80.github.io/vedetta/guides/networks/): Tracking routed subnets and VLANs.
+- [Privacy & permissions](https://sived80.github.io/vedetta/reference/privacy/): Full privacy guarantees and masking specification.
+- [How Vedetta is tested](https://sived80.github.io/vedetta/reference/testing/): Test pipeline, virtual LAN, and signed images.
+- [Visual roadmap](https://sived80.github.io/vedetta/roadmap/): Shipped milestones and 34 planned items.
+- [Development & languages](https://sived80.github.io/vedetta/reference/development/): Contributing code and adding a new language.
+- [License, NOTICE & third-party notices](https://sived80.github.io/vedetta/reference/license/): Full legal notices.
+
+## Links
+- [Live interactive demo](https://sived80.github.io/vedetta/demo/): 46 invented household devices in the browser.
+- [GitHub repository](https://github.com/Sived80/vedetta)
+- [Report a device or issue](https://github.com/Sived80/vedetta/issues/new/choose)
+- [Support on Ko-fi](https://ko-fi.com/vedetta)

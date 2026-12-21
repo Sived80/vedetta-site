@@ -1,0 +1,380 @@
+---
+import {
+  SHIPPED_MILESTONES,
+  PLANNED_ITEMS,
+  THEMES,
+  ROADMAP_UI,
+  IT_SHIPPED,
+  IT_PLANNED_DETAILS,
+  type ThemeKey,
+  type Priority,
+  type Complexity,
+} from '../data/roadmap-data';
+import type { SiteLang } from '../data/landing-copy';
+
+interface Props {
+  lang?: SiteLang;
+  compact?: boolean;
+}
+
+const { lang = 'en', compact = false } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const p = lang === 'en' ? base : `${base}/${lang}`;
+const ui = ROADMAP_UI[lang];
+
+const themeKeys = Object.keys(THEMES) as ThemeKey[];
+const totalPlanned = PLANNED_ITEMS.length;
+const themeCounts = themeKeys.map((k) => {
+  const count = PLANNED_ITEMS.filter((i) => i.theme === k).length;
+  return {
+    key: k,
+    ...THEMES[k],
+    count,
+    pct: Math.round((count / totalPlanned) * 100),
+  };
+});
+
+const highItems = PLANNED_ITEMS.filter((i) => i.priority === 'high');
+const mediumItems = PLANNED_ITEMS.filter((i) => i.priority === 'medium');
+const laterItems = PLANNED_ITEMS.filter((i) => i.priority === 'later');
+
+const priorities: Priority[] = ['high', 'medium', 'later'];
+const complexities: Complexity[] = ['S', 'M', 'L'];
+const pLabel = (pr: Priority) => (pr === 'high' ? ui.pHigh : pr === 'medium' ? ui.pMedium : ui.pLater);
+const cLabel = (cx: Complexity) => (cx === 'S' ? ui.cS : cx === 'M' ? ui.cM : ui.cL);
+const cBars = (cx: Complexity) => (cx === 'S' ? 1 : cx === 'M' ? 2 : 3);
+
+const shipDetail = (m: (typeof SHIPPED_MILESTONES)[number]) =>
+  lang === 'it' ? (IT_SHIPPED[m.version]?.detail ?? m.detail) : m.detail;
+const shipChips = (m: (typeof SHIPPED_MILESTONES)[number]) =>
+  lang === 'it' ? (IT_SHIPPED[m.version]?.chips ?? m.chips) : m.chips;
+const planTitle = (item: (typeof PLANNED_ITEMS)[number]) =>
+  lang === 'it' ? (IT_PLANNED_DETAILS[item.title]?.title ?? item.title) : item.title;
+const planDetail = (item: (typeof PLANNED_ITEMS)[number]) =>
+  lang === 'it' ? (IT_PLANNED_DETAILS[item.title]?.detail ?? item.detail) : item.detail;
+
+const lanes = [
+  { key: 'high' as Priority, title: ui.laneHigh, sub: ui.laneHighSub, items: highItems },
+  { key: 'medium' as Priority, title: ui.laneMedium, sub: ui.laneMediumSub, items: mediumItems },
+  { key: 'later' as Priority, title: ui.laneLater, sub: ui.laneLaterSub, items: laterItems },
+];
+---
+
+<div class={`vd-rm ${compact ? 'vd-rm-compact' : 'vd-rm-full'}`}>
+  <!-- 4 Equal-height KPI Telemetry Tiles -->
+  <div class="vd-rm-kpis">
+    <div class="vd-rm-kpi vd-kpi-green">
+      <span class="vd-rm-kpi-label">{ui.kpiCurrent}</span>
+      <strong class="vd-rm-kpi-val">1.3.0</strong>
+      <span class="vd-rm-kpi-sub"><em class="vd-kpi-badge-live">{ui.currentBadge}</em> Plancia</span>
+    </div>
+    <div class="vd-rm-kpi vd-kpi-cyan">
+      <span class="vd-rm-kpi-label">{ui.kpiReleases}</span>
+      <strong class="vd-rm-kpi-val">{SHIPPED_MILESTONES.length}</strong>
+      <span class="vd-rm-kpi-sub">0.1 → 1.3.0</span>
+    </div>
+    <div class="vd-rm-kpi vd-kpi-violet">
+      <span class="vd-rm-kpi-label">{ui.kpiPlanned}</span>
+      <strong class="vd-rm-kpi-val">{totalPlanned}</strong>
+      <span class="vd-rm-kpi-sub">{themeKeys.length} {lang === 'it' ? 'temi' : lang === 'de' ? 'Themen' : lang === 'cs' ? 'témat' : lang === 'fr' ? 'thèmes' : lang === 'ru' ? 'тем' : 'themes'}</span>
+    </div>
+    <div class="vd-rm-kpi vd-kpi-amber">
+      <span class="vd-rm-kpi-label">{ui.kpiHigh}</span>
+      <strong class="vd-rm-kpi-val">{highItems.length}</strong>
+      <span class="vd-rm-kpi-sub">{mediumItems.length} {ui.pMedium.toLowerCase()} · {laterItems.length} {ui.pLater.toLowerCase()}</span>
+    </div>
+  </div>
+
+  {compact ? (
+    <>
+      <div class="vd-rm-home-split">
+        <!-- Tile A: Shipped latest -->
+        <div class="vd-rm-tile">
+          <div class="vd-rm-tile-head">
+            <span class="vd-rm-dot-done"></span>
+            <h3>{ui.recentShipped}</h3>
+          </div>
+          <div class="vd-rm-mini-list">
+            {SHIPPED_MILESTONES.slice(0, 4).map((m) => (
+              <div class={`vd-rm-mini-row ${m.current ? 'is-live' : ''}`}>
+                <div class="vd-rm-mini-top">
+                  <div class="vd-rm-ship-ver">
+                    <span class="vd-rm-ver-badge">{m.version}</span>
+                    <strong>{m.codename}</strong>
+                  </div>
+                  <span class="vd-rm-mini-date">
+                    {m.current && <em class="vd-kpi-badge-live">{ui.currentBadge}</em>}
+                    {m.date}
+                  </span>
+                </div>
+                <div class="vd-rm-chip-row">
+                  {shipChips(m).slice(0, 3).map((c) => <span class="vd-rm-chip">{c}</span>)}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <!-- Tile B: High priority upcoming -->
+        <div class="vd-rm-tile">
+          <div class="vd-rm-tile-head">
+            <span class="vd-rm-dot-plan"></span>
+            <h3>{ui.nextUp}</h3>
+          </div>
+          <div class="vd-rm-mini-list">
+            {highItems.slice(0, 4).map((item) => {
+              const th = THEMES[item.theme];
+              const bars = cBars(item.complexity);
+              return (
+                <div class="vd-rm-mini-row">
+                  <div class="vd-rm-mini-top">
+                    <span class="vd-rm-theme-pill" style={`--tc:${th.color}`}>{th.icon} {th.label[lang]}</span>
+                    <span class="vd-rm-cx" title={cLabel(item.complexity)}>
+                      <i class={bars >= 1 ? 'on' : ''}></i>
+                      <i class={bars >= 2 ? 'on' : ''}></i>
+                      <i class={bars >= 3 ? 'on' : ''}></i>
+                      <em>{item.complexity}</em>
+                    </span>
+                  </div>
+                  <div class="vd-rm-mini-title">{planTitle(item)}</div>
+                  <div class="vd-rm-mini-sub">{planDetail(item)}</div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+
+      <!-- Clean stacked theme distribution bar -->
+      <div class="vd-rm-panel vd-rm-stack-panel">
+        <div class="vd-rm-stack-head">
+          <span class="vd-rm-panel-title">{ui.themeBreakdown}</span>
+          <a class="vd-more vd-stack-cta" href={`${p}/roadmap/`}>{ui.openFull}</a>
+        </div>
+        <div class="vd-rm-stacked" role="img" aria-label={ui.themeBreakdown}>
+          {themeCounts.map((t) => (
+            <span
+              class="vd-rm-seg"
+              style={`flex:${t.count}; background:${t.color};`}
+              title={`${t.label[lang]}: ${t.count}`}
+            />
+          ))}
+        </div>
+        <div class="vd-rm-stack-legend">
+          {themeCounts.map((t) => (
+            <span class="vd-rm-sleg">
+              <i style={`background:${t.color}`}></i>
+              {t.label[lang]} <b>{t.count}</b>
+            </span>
+          ))}
+        </div>
+      </div>
+    </>
+  ) : (
+    <>
+      <div class="vd-rm-tabs" role="tablist" id="vd-rm-tabs">
+        <button type="button" role="tab" class="vd-rm-tab is-active" data-tab="board" aria-selected="true">{ui.tabBoard}</button>
+        <button type="button" role="tab" class="vd-rm-tab" data-tab="shipped" aria-selected="false">{ui.tabShipped}</button>
+        <button type="button" role="tab" class="vd-rm-tab" data-tab="matrix" aria-selected="false">{ui.tabMatrix}</button>
+      </div>
+
+      <!-- TAB 1: KANBAN BOARD -->
+      <div class="vd-rm-tabpanel" data-tabpanel="board">
+        <div class="vd-rm-filters" id="vd-rm-filters">
+          <div class="vd-rm-filter-group">
+            <span class="vd-rm-flabel">{ui.complexityLabel}:</span>
+            <button type="button" class="vd-rm-pill is-active" data-filter-type="complexity" data-val="all">{ui.all}</button>
+            <button type="button" class="vd-rm-pill" data-filter-type="complexity" data-val="S">{ui.cS}</button>
+            <button type="button" class="vd-rm-pill" data-filter-type="complexity" data-val="M">{ui.cM}</button>
+            <button type="button" class="vd-rm-pill" data-filter-type="complexity" data-val="L">{ui.cL}</button>
+          </div>
+          <div class="vd-rm-filter-group">
+            <button type="button" class="vd-rm-pill is-active" data-filter-type="theme" data-val="all">{ui.all}</button>
+            {themeCounts.map((t) => (
+              <button type="button" class="vd-rm-pill" data-filter-type="theme" data-val={t.key}>
+                {t.icon} {t.label[lang]} <b>{t.count}</b>
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div class="vd-rm-kanban" id="vd-rm-kanban">
+          {lanes.map((lane) => (
+            <div class={`vd-rm-lane vd-lane-${lane.key}`} data-lane={lane.key}>
+              <div class="vd-rm-lane-head">
+                <div>
+                  <strong>{lane.title}</strong>
+                  <small>{lane.sub}</small>
+                </div>
+                <span class="vd-rm-lane-count" data-lane-count={lane.key}>{lane.items.length}</span>
+              </div>
+              <div class="vd-rm-lane-list">
+                {lane.items.map((item) => {
+                  const th = THEMES[item.theme];
+                  const bars = cBars(item.complexity);
+                  return (
+                    <article
+                      class="vd-rm-card"
+                      data-theme={item.theme}
+                      data-priority={item.priority}
+                      data-complexity={item.complexity}
+                    >
+                      <div class="vd-rm-card-top">
+                        <span class="vd-rm-theme-pill" style={`--tc:${th.color}`}>{th.icon} {th.label[lang]}</span>
+                        <span class="vd-rm-cx" title={cLabel(item.complexity)}>
+                          <i class={bars >= 1 ? 'on' : ''}></i>
+                          <i class={bars >= 2 ? 'on' : ''}></i>
+                          <i class={bars >= 3 ? 'on' : ''}></i>
+                          <em>{item.complexity}</em>
+                        </span>
+                      </div>
+                      <div class="vd-rm-card-title">{planTitle(item)}</div>
+                      <div class="vd-rm-card-detail">{planDetail(item)}</div>
+                      {(item.mode || item.ref) && (
+                        <div class="vd-rm-card-meta">
+                          {item.mode && <span class="vd-rm-mode">{item.mode}</span>}
+                          {item.ref && (
+                            <a class="vd-rm-ref" href={`https://github.com/Sived80/vedetta/discussions/${item.ref.replace('#', '')}`}>
+                              {item.ref}
+                            </a>
+                          )}
+                        </div>
+                      )}
+                    </article>
+                  );
+                })}
+              </div>
+            </div>
+          ))}
+        </div>
+        <p class="vd-rm-legend">{ui.disclaimer}</p>
+      </div>
+
+      <!-- TAB 2: SHIPPED MILESTONES -->
+      <div class="vd-rm-tabpanel" data-tabpanel="shipped" hidden>
+        <div class="vd-rm-ship-grid">
+          {SHIPPED_MILESTONES.map((m) => (
+            <article class={`vd-rm-ship-tile ${m.current ? 'is-live' : ''}`}>
+              <div class="vd-rm-ship-head">
+                <div class="vd-rm-ship-ver">
+                  <span class="vd-rm-ver-badge">{m.version}</span>
+                  <strong>{m.codename}</strong>
+                </div>
+                <span class="vd-rm-mini-date">
+                  {m.current && <em class="vd-kpi-badge-live">{ui.currentBadge}</em>}
+                  {m.date}
+                </span>
+              </div>
+              <p class="vd-rm-ship-desc">{shipDetail(m)}</p>
+              <div class="vd-rm-chip-row">
+                {shipChips(m).map((c) => <span class="vd-rm-chip">{c}</span>)}
+              </div>
+            </article>
+          ))}
+        </div>
+        <div class="vd-rm-footer-row">
+          <a class="vd-more" href={`${p}/reference/roadmap/`}>{ui.changelogLink}</a>
+        </div>
+      </div>
+
+      <!-- TAB 3: MATRIX & STATS -->
+      <div class="vd-rm-tabpanel" data-tabpanel="matrix" hidden>
+        <div class="vd-rm-charts">
+          <div class="vd-rm-panel">
+            <div class="vd-rm-panel-title">{ui.themeBreakdown}</div>
+            <div class="vd-rm-bars">
+              {themeCounts.map((t) => (
+                <div class="vd-rm-bar-row">
+                  <span class="vd-rm-bar-label">{t.icon} {t.label[lang]}</span>
+                  <div class="vd-rm-bar-track">
+                    <div
+                      class="vd-rm-bar-fill is-drawn"
+                      style={`width:${Math.max(8, Math.round((t.count / 10) * 100))}%; background:${t.color};`}
+                    />
+                  </div>
+                  <span class="vd-rm-bar-num">{t.count} · {t.pct}%</span>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div class="vd-rm-panel">
+            <div class="vd-rm-panel-title">{ui.matrixHeading}</div>
+            <div class="vd-rm-matrix">
+              <div class="vd-rm-mhead"></div>
+              <div class="vd-rm-mhead">S</div>
+              <div class="vd-rm-mhead">M</div>
+              <div class="vd-rm-mhead">L</div>
+              {priorities.map((pr) => (
+                <>
+                  <div class={`vd-rm-mrow vd-pr-${pr}`}>{pLabel(pr)}</div>
+                  {complexities.map((cx) => {
+                    const n = PLANNED_ITEMS.filter((i) => i.priority === pr && i.complexity === cx).length;
+                    return (
+                      <div class={`vd-rm-mcell ${n > 0 ? `vd-mcell-${pr}` : 'vd-mcell-zero'}`}>
+                        {n}
+                      </div>
+                    );
+                  })}
+                </>
+              ))}
+            </div>
+            <p class="vd-rm-legend">{ui.disclaimer}</p>
+          </div>
+        </div>
+        <div class="vd-rm-footer-row">
+          <a class="vd-more" href="https://github.com/Sived80/vedetta/issues/new/choose">{ui.bumpLink}</a>
+        </div>
+      </div>
+
+      <script is:inline>
+        (function () {
+          const tabBar = document.getElementById('vd-rm-tabs');
+          if (tabBar) {
+            tabBar.addEventListener('click', function (e) {
+              const btn = e.target.closest('button[data-tab]');
+              if (!btn) return;
+              const target = btn.getAttribute('data-tab');
+              tabBar.querySelectorAll('button[data-tab]').forEach(function (b) {
+                const active = b === btn;
+                b.classList.toggle('is-active', active);
+                b.setAttribute('aria-selected', active ? 'true' : 'false');
+              });
+              document.querySelectorAll('.vd-rm-tabpanel[data-tabpanel]').forEach(function (panel) {
+                panel.hidden = panel.getAttribute('data-tabpanel') !== target;
+              });
+            });
+          }
+
+          const filters = { complexity: 'all', theme: 'all' };
+          const filterBar = document.getElementById('vd-rm-filters');
+          const kanban = document.getElementById('vd-rm-kanban');
+          if (filterBar && kanban) {
+            filterBar.addEventListener('click', function (e) {
+              const btn = e.target.closest('button[data-filter-type]');
+              if (!btn) return;
+              const type = btn.getAttribute('data-filter-type');
+              const val = btn.getAttribute('data-val');
+              filters[type] = val;
+              filterBar.querySelectorAll('button[data-filter-type="' + type + '"]').forEach(function (b) {
+                b.classList.toggle('is-active', b === btn);
+              });
+              ['high', 'medium', 'later'].forEach(function (laneKey) {
+                let n = 0;
+                kanban.querySelectorAll('.vd-rm-lane[data-lane="' + laneKey + '"] .vd-rm-card').forEach(function (card) {
+                  const ok =
+                    (filters.complexity === 'all' || card.getAttribute('data-complexity') === filters.complexity) &&
+                    (filters.theme === 'all' || card.getAttribute('data-theme') === filters.theme);
+                  card.hidden = !ok;
+                  if (ok) n++;
+                });
+                const c = kanban.querySelector('[data-lane-count="' + laneKey + '"]');
+                if (c) c.textContent = String(n);
+              });
+            });
+          }
+        })();
+      </script>
+    </>
+  )}
+</div>

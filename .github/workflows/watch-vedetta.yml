@@ -1,0 +1,53 @@
+# Rebuilds the site on Cloudflare Pages when Sived80/vedetta main changes.
+# Checks once an hour; the deploy hook URL is stored in the CF_DEPLOY_HOOK secret.
+name: Watch Vedetta
+
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "Rebuild even if Vedetta has not changed"
+        type: boolean
+        default: false
+
+permissions: {}
+
+concurrency:
+  group: watch-vedetta
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    permissions:
+      actions: write
+    steps:
+      - name: Read Vedetta main commit
+        id: head
+        run: echo "sha=$(git ls-remote https://github.com/Sived80/vedetta.git refs/heads/main | cut -f1)" >> "$GITHUB_OUTPUT"
+
+      - name: Already built?
+        id: seen
+        uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+        with:
+          path: .vedetta-sha
+          key: vedetta-${{ steps.head.outputs.sha }}
+          lookup-only: true
+
+      - name: Trigger Cloudflare Pages build
+        if: steps.seen.outputs.cache-hit != 'true' || inputs.force
+        env:
+          HOOK: ${{ secrets.CF_DEPLOY_HOOK }}
+        run: |
+          test -n "$HOOK" || { echo "CF_DEPLOY_HOOK secret is missing"; exit 1; }
+          curl -fsS -X POST "$HOOK" > /dev/null
+          echo "${{ steps.head.outputs.sha }}" > .vedetta-sha
+
+      - name: Remember this commit
+        if: steps.seen.outputs.cache-hit != 'true'
+        uses: actions/cache/save@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+        with:
+          path: .vedetta-sha
+          key: vedetta-${{ steps.head.outputs.sha }}
