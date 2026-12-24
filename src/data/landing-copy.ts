@@ -56,7 +56,7 @@ export function getLandingCopy(lang: SiteLang, p: string): LandingCopy {
   switch (lang) {
     case 'it':
       return {
-        eyebrow: 'v1.3.1 · Plancia — App Home Assistant & Docker',
+        eyebrow: 'v1.3.2 · Plancia — App Home Assistant & Docker',
         titleA: 'Il tuo router vede indirizzi.',
         titleB: 'Vedetta vede ',
         titleAccent: 'dispositivi.',
@@ -129,7 +129,7 @@ export function getLandingCopy(lang: SiteLang, p: string): LandingCopy {
 
     case 'de':
       return {
-        eyebrow: 'v1.3.1 · Plancia — Home Assistant App & Docker',
+        eyebrow: 'v1.3.2 · Plancia — Home Assistant App & Docker',
         titleA: 'Dein Router sieht Adressen.',
         titleB: 'Vedetta sieht ',
         titleAccent: 'Geräte.',
@@ -203,7 +203,7 @@ export function getLandingCopy(lang: SiteLang, p: string): LandingCopy {
 
     case 'cs':
       return {
-        eyebrow: 'v1.3.1 · Plancia — Aplikace Home Assistant & Docker',
+        eyebrow: 'v1.3.2 · Plancia — Aplikace Home Assistant & Docker',
         titleA: 'Router vidí adresy.',
         titleB: 'Vedetta vidí ',
         titleAccent: 'zařízení.',
@@ -277,7 +277,7 @@ export function getLandingCopy(lang: SiteLang, p: string): LandingCopy {
 
     case 'fr':
       return {
-        eyebrow: 'v1.3.1 · Plancia — Application Home Assistant & Docker',
+        eyebrow: 'v1.3.2 · Plancia — Application Home Assistant & Docker',
         titleA: 'Votre routeur voit des adresses.',
         titleB: 'Vedetta voit des ',
         titleAccent: 'appareils.',
@@ -351,7 +351,7 @@ export function getLandingCopy(lang: SiteLang, p: string): LandingCopy {
 
     case 'ru':
       return {
-        eyebrow: 'v1.3.1 · Plancia — Приложение Home Assistant и Docker',
+        eyebrow: 'v1.3.2 · Plancia — Приложение Home Assistant и Docker',
         titleA: 'Роутер видит адреса.',
         titleB: 'Vedetta видит ',
         titleAccent: 'устройства.',
@@ -425,7 +425,7 @@ export function getLandingCopy(lang: SiteLang, p: string): LandingCopy {
 
     default:
       return {
-        eyebrow: 'v1.3.1 · Plancia — Home Assistant App & Docker',
+        eyebrow: 'v1.3.2 · Plancia — Home Assistant App & Docker',
         titleA: 'Your router sees addresses.',
         titleB: 'Vedetta sees ',
         titleAccent: 'devices.',
