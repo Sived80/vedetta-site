@@ -85,7 +85,7 @@ export function getHomeExtras(lang: SiteLang, p: string): HomeExtras {
         faqTitle: 'Prima di installarla',
         faqLead: 'Le 5 risposte veloci alle domande più comuni di chi scopre Vedetta.',
         faqs: [
-          ['Serve il Marketplace (ex HACS) per Vedetta o le card 1.3?', 'No. Vedetta si installa come app nativa di Home Assistant e dalla 1.3.0 installa da sola le due card dashboard (overview e radar): basta riavviare Home Assistant una volta e premere Aggiungi tra i Rilevati. Da Home Assistant 2026.11 il vecchio HACS è integrato come Marketplace in Impostazioni → Marketplace, e Vedetta non richiede nemmeno quello.'],
+          ['Serve il Marketplace (ex HACS) per Vedetta o le card 1.3?', 'No. Installa e avvia Vedetta cards, poi riavvia Home Assistant e aggiungi Vedetta da Rilevati.'],
           ['Invia dati nel cloud o richiede un account?', 'No. Tutto gira in locale dentro casa tua: zero cloud, zero account, zero telemetria. Anche gli export “Per lo sviluppatore” vengono mascherati e cifrati prima della creazione e non vengono mai inviati da soli.'],
           ['Funziona anche con Home Assistant Container / Docker?', 'Sì. Con il file docker-compose.yml ufficiale puoi eseguire la stessa app con un accesso protetto da password propria, immagini firmate e collegamento opzionale alle card dashboard.'],
           ['Perché appena installata alcuni dispositivi sono “Generici”?', 'Vedetta impara osservando il traffico reale (mDNS, DHCP, ricerca approfondita notturna e registri HA). Dai 24–48 ore prima di giudicare i nomi: se un dispositivo resta sbagliato, usa Export per l’analisi → Per lo sviluppatore.'],
@@ -124,7 +124,7 @@ export function getHomeExtras(lang: SiteLang, p: string): HomeExtras {
         faqTitle: 'Vor der Installation',
         faqLead: 'Die 5 wichtigsten Antworten auf einen Blick.',
         faqs: [
-          ['Wird der Marketplace (ehemals HACS) benötigt?', 'Nein. Vedetta ist eine native Home Assistant App und installiert ab 1.3.0 beide Dashboard-Karten direkt — ohne den seit HA 2026.11 integrierten Marketplace.'],
+          ['Wird der Marketplace (ehemals HACS) benötigt?', 'Nein. Installiere und starte Vedetta cards. Starte dann Home Assistant neu und füge Vedetta unter den erkannten Integrationen hinzu.'],
           ['Gehen Daten in die Cloud?', 'Nein. 100 % lokal, keine Cloud, kein Konto, keine Telemetrie. Exporte für den Entwickler werden vorher maskiert und verschlüsselt.'],
           ['Läuft Vedetta mit Home Assistant Container / Docker?', 'Ja, mit der offiziellen docker-compose.yml, eigenem Login und signierten Images.'],
           ['Warum sind manche Geräte am ersten Tag „Generisch“?', 'Vedetta lernt passiv über 24–48 Stunden (mDNS, DHCP, nächtliche Tiefensuche). Danach sind die Namen deutlich genauer.'],
@@ -163,7 +163,7 @@ export function getHomeExtras(lang: SiteLang, p: string): HomeExtras {
         faqTitle: 'Než začnete',
         faqLead: 'Pět rychlých odpovědí na nejčastější otázky.',
         faqs: [
-          ['Je potřeba Marketplace (dříve HACS)?', 'Ne. Ani pro dvě karty dashboardu přidané ve verzi 1.3.0 — vše se nastaví bez něj.'],
+          ['Je potřeba Marketplace (dříve HACS)?', 'Ne. Nainstalujte a spusťte Vedetta cards, restartujte Home Assistant a přidejte Vedettu z nalezených integrací.'],
           ['Posílá data do cloudu?', 'Ne. Vše běží lokálně bez účtu a telemetrie. Exporty pro vývojáře jsou předem maskované a šifrované.'],
           ['Funguje i s Home Assistant Container / Docker?', 'Ano, s oficiálním docker-compose.yml a vlastním přihlášením.'],
           ['Proč jsou první den některá zařízení obecná?', 'Vedetta se učí z provozu během 24–48 hodin.'],
@@ -202,7 +202,7 @@ export function getHomeExtras(lang: SiteLang, p: string): HomeExtras {
         faqTitle: 'Avant d’installer',
         faqLead: '5 réponses directes aux questions les plus courantes.',
         faqs: [
-          ['Faut-il le Marketplace (anciennement HACS) ?', 'Non, même pas pour les deux cartes du tableau de bord intégrées depuis la 1.3.0.'],
+          ['Faut-il le Marketplace (anciennement HACS) ?', 'Non. Installez et démarrez Vedetta cards, puis redémarrez Home Assistant et ajoutez Vedetta parmi les intégrations détectées.'],
           ['Des données partent-elles dans le cloud ?', 'Non. 100 % local, sans compte ni télémétrie. Les exports développeur sont masqués et chiffrés avant création.'],
           ['Compatible Home Assistant Container / Docker ?', 'Oui, via docker-compose.yml avec connexion dédiée et images signées.'],
           ['Pourquoi certains appareils sont-ils « génériques » au début ?', 'Laissez 24 à 48 h à Vedetta pour observer le trafic réseau normal.'],
@@ -241,7 +241,7 @@ export function getHomeExtras(lang: SiteLang, p: string): HomeExtras {
         faqTitle: 'Перед установкой',
         faqLead: '5 коротких ответов на главные вопросы.',
         faqs: [
-          ['Нужен ли Marketplace (ранее HACS)?', 'Нет — даже для двух встроенных карточек панели в версии 1.3.0.'],
+          ['Нужен ли Marketplace (ранее HACS)?', 'Нет. Установите и запустите Vedetta cards, затем перезапустите Home Assistant и добавьте Vedetta из обнаруженных интеграций.'],
           ['Отправляются ли данные в облако?', 'Нет. Всё работает локально, без аккаунта и телеметрии. Экспорт для разработчика маскируется и шифруется до создания файла.'],
           ['Работает ли с Home Assistant Container / Docker?', 'Да, через официальный docker-compose.yml со своим входом и подписанными образами.'],
           ['Почему в первый день часть устройств «Общие»?', 'Дайте Vedetta 24–48 часов на наблюдение за трафиком сети.'],
@@ -280,7 +280,7 @@ export function getHomeExtras(lang: SiteLang, p: string): HomeExtras {
         faqTitle: 'Before you install',
         faqLead: 'Five quick answers to the most common questions.',
         faqs: [
-          ['Do I need the Marketplace (formerly HACS)?', 'No. Vedetta installs as a native Home Assistant app, and from 1.3.0 it installs both dashboard cards (overview and radar) automatically — restart HA once and press Add under Discovered. Since Home Assistant 2026.11, HACS became the built-in Marketplace, and Vedetta needs neither.'],
+          ['Do I need the Marketplace (formerly HACS)?', 'No. Install and start Vedetta cards, then restart Home Assistant and add Vedetta under Discovered.'],
           ['Does anything leave my network or require an account?', 'No. Everything stays local: zero cloud, zero accounts, zero telemetry. Even “For the developer” diagnostic exports are masked and encrypted before creation and never sent automatically.'],
           ['Does it work with Home Assistant Container / Docker?', 'Yes. Use the official docker-compose.yml to run the same app with its own login, signed multi-arch images, and optional dashboard cards setup.'],
           ['Why are some devices “Generic” on day one?', 'Vedetta learns passively from mDNS, DHCP, the nightly deep search, and HA registries. Give it 24–48 hours before judging names — if one stays wrong, attach a masked export to a GitHub issue.'],
