@@ -3,7 +3,7 @@
 > Open-source Home Assistant app (and Docker container) that finds, names, and follows every device on your local network and VLANs — 100% local, no cloud, no accounts, no telemetry, and always explains why.
 
 ## Key facts
-- Current release: **1.3.0 · Plancia** (December 2026)
+- Current release: **1.3.1 · Plancia** (December 2026)
 - License: **GPL-3.0-only** with additional terms in `NOTICE` (attribution required; modified versions must be marked as different and may not use the Vedetta name or logo). Versions up to 1.0.3 and Czech (`cs`) / French (`fr`) translations retain their MIT notices.
 - Languages (6): English (`en`), Italiano (`it`), Deutsch (`de`), Čeština (`cs`), Français (`fr`), Русский (`ru`).
 - Dashboard cards (from 1.3.0): Overview and Radar cards built in — no Marketplace (formerly HACS) required.

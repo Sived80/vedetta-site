@@ -25,12 +25,12 @@ export interface PlannedItem {
 
 export const SHIPPED_MILESTONES: ShippedMilestone[] = [
   {
-    version: '1.3.0',
+    version: '1.3.x',
     codename: 'Plancia',
-    date: '20 Dec 2026',
+    date: '20–24 Dec 2026',
     current: true,
     detail: 'Vedetta right on your Home Assistant dashboard, smarter alerts, and smoother Docker setup.',
-    chips: ['2 HA cards (no Marketplace)', 'HA theme sync', 'Network outage alert', 'Quiet time', 'Wi-Fi power save fix', 'English logs'],
+    chips: ['2 HA cards (no Marketplace)', 'HA theme sync', 'Network outage alert', 'Quiet time', 'Wi-Fi power save fix', 'English logs', 'Separate cards app'],
   },
   {
     version: '1.2.x',
@@ -173,9 +173,9 @@ export const PLANNED_ITEMS: PlannedItem[] = [
 ];
 
 export const IT_SHIPPED: Record<string, { detail: string; chips: string[] }> = {
-  '1.3.0': {
+  '1.3.x': {
     detail: 'Vedetta direttamente sulla dashboard di Home Assistant, avvisi più intelligenti e Docker semplificato.',
-    chips: ['2 card HA (no Marketplace)', 'Tema HA', 'Avviso rete giù', 'Ore di quiete', 'Fix risparmio Wi-Fi', 'Log in inglese'],
+    chips: ['2 card HA (no Marketplace)', 'Tema HA', 'Avviso rete giù', 'Ore di quiete', 'Fix risparmio Wi-Fi', 'Log in inglese', 'App card separata'],
   },
   '1.2.x': {
     detail: 'Guarda Vedetta lavorare dal vivo, annota i dispositivi e gestisci fino a 16 reti.',
